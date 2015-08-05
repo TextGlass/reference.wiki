@@ -17,14 +17,14 @@ The classification process is broken down into three phases:
 
 The following definitions are used:
 
-> input string::
- :: the string to be classified
+**input string**
+- the string to be classified
 
-**token stream**
+**token stream**:
 the list of tokens that result from the Input Parsing phase
 
 **pattern**
->a complete pattern definition with an id, type, rank, and pattern tokens
+a complete pattern definition with an id, type, rank, and pattern tokens
 
  pattern tokens::
  :: the individual pattern strings which comprise a pattern type
