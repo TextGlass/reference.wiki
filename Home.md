@@ -1,1 +1,1 @@
-Welcome to the TextGlass Reference wiki!
+[TextGlass Domain Specification](https://github.com/TextGlass/reference/wiki/Domain-Specification)
