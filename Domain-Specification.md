@@ -285,36 +285,47 @@ Return: the input in uppercase.
 replace the first occurrence of a string with another string.
 
 Parameter - find: the substring to replace
+
 Parameter - replaceWith: the string to replace 'find' with
+
 Return: the string with the replacement made
 
 **ReplaceAll**:
 replace all occurrences of a string with another string
 
 Parameter - find: the substring to replace
+
 Parameter - replaceWith: the string to replace 'find' with
+
 Return: the string with the replacements made
 
 **Substring**:
 return a substring of the input
 
 Parameter - start: the starting index, 0 based
+
 Parameter - maxLength: optional. If defined, the maximum amount of characters to return.
+
 Return: the specified substring
+
 Error: if 'start' is out of bounds
 
 **SplitAndGet**:
 split the input and return a part of the split
 
 Parameter - delimiter: the delimiter to use for splitting. If not found, the entire string is part 0. Empty parts are ignored.
+
 Parameter - get: the part of the split string to return, 0 based index. -1 is the last part.
+
 Return: the specified part of the split string
+
 Error: if the 'get' index does not exist
 
 **IsNumber**:
 checks if the input is a number
 
 Return: the input string
+
 Error: if the input is not a number
 
 
