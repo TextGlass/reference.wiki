@@ -1,3 +1,5 @@
+[TextGlass Domain Specification](https://github.com/TextGlass/reference/wiki/Domain-Specification)
+
 [Input Parsing](https://github.com/TextGlass/reference/wiki/Domain-Specification#input-parsing)  
 [Pattern Matching](https://github.com/TextGlass/reference/wiki/Domain-Specification#pattern-matching)  
 [Attribute Retrieval](https://github.com/TextGlass/reference/wiki/Domain-Specification#attribute-retrieval)  
