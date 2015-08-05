@@ -272,23 +272,21 @@ if configured, or a blank value. [attribute]_error is a reserved attribute name.
 The following transformer functions are supported:
 
 **Lowercase**:
-converts the input to all lowercase.
-
-Return: the input in lowercase.
+converts the input to all lowercase.  
+*Return*:
+the input in lowercase.
 
 **Uppercase**:
-converts the input to all uppercase.
-
-Return: the input in uppercase.
+converts the input to all uppercase.  
+*Return*: the input in uppercase.
 
 **ReplaceFirst**:
-replace the first occurrence of a string with another string.
-
-Parameter - find: the substring to replace
-
-Parameter - replaceWith: the string to replace 'find' with
-
-Return: the string with the replacement made
+replace the first occurrence of a string with another string.  
+*Parameter - find*:
+the substring to replace.  
+*Parameter - replaceWith*:
+the string to replace 'find' with.  
+*Return*: the string with the replacement made.
 
 **ReplaceAll**:
 replace all occurrences of a string with another string
