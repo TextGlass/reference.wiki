@@ -17,41 +17,41 @@ The classification process is broken down into three phases:
 
 The following definitions are used:
 
-**input string**
-- the string to be classified
+**input string**:
+the string to be classified
 
 **token stream**:
 the list of tokens that result from the Input Parsing phase
 
-**pattern**
+**pattern**:
 a complete pattern definition with an id, type, rank, and pattern tokens
 
- pattern tokens::
- :: the individual pattern strings which comprise a pattern type
+**pattern tokens**:
+the individual pattern strings which comprise a pattern type
 
- pattern type::
- :: defines how the pattern tokens must be matched against the token stream
+**pattern type**:
+defines how the pattern tokens must be matched against the token stream
 
- matched tokens::
- :: pattern tokens which are successfully matched in the token stream
+**matched tokens**:
+pattern tokens which are successfully matched in the token stream
 
- pattern rank::
- :: ranks the pattern against other patterns
+**pattern rank**:
+ranks the pattern against other patterns
 
- candidate::
- :: a pattern which has successfully matched a pattern type in the token stream
+**candidate**:
+a pattern which has successfully matched a pattern type in the token stream
 
- pattern set::
- :: the set of all patterns described in the pattern file
+**pattern set**:
+the set of all patterns described in the pattern file
 
- file::
- :: some kind of persistant representation of the settings described in this document
+**file**:
+some kind of persistant representation of the settings described in this document
 
- domain::
- :: a versioned pattern, attribute, and test file
+**domain**:
+a versioned pattern, attribute, and test file
 
- client::
- :: a software implementation which implements this specification
+**client**:
+a software implementation which implements this specification
 
 
 
@@ -61,17 +61,17 @@ This step parses the input string and creates the token stream.
 
 Each pattern file defines these input parsing rules:
 
- InputTransformers::
- :: Type: list of transformers
- :: Optional. Default: none
+**InputTransformers**:
+Type: list of transformers.
+Optional. Default: none.
 
- TokenSeparators::
- :: Type: list of token seperator strings
- :: Optional. Default: none
+**TokenSeparators**:
+Type: list of token seperator strings.
+Optional. Default: none.
 
- NgramConcatSize::
- :: Type: integer, greater than zero
- :: Optional. Default: 1
+**NgramConcatSize**:
+Type: integer, greater than zero.
+Optional. Default: 1.
 
 The input string first gets processed thru the transformers.
 Then it gets tokenized using the configured seperators. Then ngram
@@ -122,63 +122,63 @@ This allows the algorithm to use simple byte or string hashing for matching. Thi
 
 Pattern attributes:
 
- PatternId::
- :: Type: string
- :: Required.
+**PatternId**:
+Type: string.
+Required.
 
- RankType::
- :: Type: string
- :: Required.
+**RankType**:
+Type: string.
+Required.
 
- RankValue::
- :: Type: integer, -1000 to 1000
- :: Optional. Default: 0.
+**RankValue**:
+Type: integer, -1000 to 1000.
+Optional. Default: 0.
 
- PatternType::
- :: Type: string
- :: Required.
+**PatternType**:
+Type: string.
+Required.
 
- PatternTokens::
- :: Type: list of pattern token strings
- :: Required.
+**PatternTokens**:
+Type: list of pattern token strings.
+Required.
 
 Pattern set attributes:
 
- DefaultId::
- :: Type: string
- :: Optional. Default: none
+**DefaultId**:
+Type: string.
+Optional. Default: none.
 
- SimpleHashCount::
- :: Type: integer, greater than zero
- :: Optional. Default: none. Must be defined before the pattern set.
+**SimpleHashCount**:
+Type: integer, greater than zero.
+Optional. Default: none. Must be defined before the pattern set.
 
 
 ## PatternType
 
 The following pattern types are defined:
 
- SimpleOrderedAnd::
- :: Each pattern token must appear in the token stream in index order, as defined in the PatternTokens list. Its okay for non matched tokens to appear inbetween matched tokens as long as the matched tokens are still in order.
+**SimpleOrderedAnd**:
+Each pattern token must appear in the token stream in index order, as defined in the PatternTokens list. Its okay for non matched tokens to appear inbetween matched tokens as long as the matched tokens are still in order.
 
- SimpleAnd::
- :: Each pattern token must appear in the token stream. Order does not matter.
+**SimpleAnd**:
+Each pattern token must appear in the token stream. Order does not matter.
 
- Simple::
- :: Only one pattern token must appear in the token stream.
+**Simple**:
+Only one pattern token must appear in the token stream.
 
 
 ## RankType
 
 The following rank types are defined:
 
- Strong::
- :: Strong patterns are ranked higher than Weak and None. The RankValue is ignored and they are ranked by their position in the pattern stream. Specifically, the last matched token position. The lower the position, the higher the rank. When a Strong pattern is found, the pattern matching step can stop and this pattern can be returned without analyzing the rest of the stream. This is because its impossible for another pattern to rank higher.
+**Strong**:
+Strong patterns are ranked higher than Weak and None. The RankValue is ignored and they are ranked by their position in the pattern stream. Specifically, the last matched token position. The lower the position, the higher the rank. When a Strong pattern is found, the pattern matching step can stop and this pattern can be returned without analyzing the rest of the stream. This is because its impossible for another pattern to rank higher.
 
- Weak::
- :: Weak patterns are ranked below Strong but above None. A Weak candidate can only be returned in the absence of a Strong candidate. Weak candidates always rank higher than None candidates, regardless of their RankValue. The RankValue is used to rank between other Weak patterns.
+**Weak**:
+Weak patterns are ranked below Strong but above None. A Weak candidate can only be returned in the absence of a Strong candidate. Weak candidates always rank higher than None candidates, regardless of their RankValue. The RankValue is used to rank between other Weak patterns.
 
- None::
- :: None patterns are ranked below Strong and Weak. A None candidate can only be returned in the absence of Strong and Weak candidates. The RankValue is used to rank between other None patterns.
+**None**:
+None patterns are ranked below Strong and Weak. A None candidate can only be returned in the absence of Strong and Weak candidates. The RankValue is used to rank between other None patterns.
 
 In the case where 2 or more candidates have the same RankType and RankValue resulting in a tie,
 the candidate with the longest concatenated matched pattern length is used. If that results in
@@ -271,44 +271,51 @@ if configured, or a blank value. [attribute]_error is a reserved attribute name.
 
 The following transformer functions are supported:
 
- Lowercase::
- :: Description: converts the input to all lowercase
- :: Return: the input in lowercase
+**Lowercase**:
+converts the input to all lowercase.
 
- Uppercase::
- :: Description: converts the input to all uppercase
- :: Return: the input in uppercase
+Return: the input in lowercase.
 
- ReplaceFirst::
- :: Description: replace the first occurrence of a string with another string
- :: Parameter - find: the substring to replace
- :: Parameter - replaceWith: the string to replace 'find' with
- :: Return: the string with the replacement made
+**Uppercase**:
+converts the input to all uppercase.
 
- ReplaceAll::
- :: Description: replace all occurrences of a string with another string
- :: Parameter - find: the substring to replace
- :: Parameter - replaceWith: the string to replace 'find' with
- :: Return: the string with the replacements made
+Return: the input in uppercase.
 
- Substring::
- :: Description: return a substring of the input
- :: Parameter - start: the starting index, 0 based
- :: Parameter - maxLength: optional. If defined, the maximum amount of characters to return.
- :: Return: the specified substring
- :: Error: if 'start' is out of bounds
+**ReplaceFirst**:
+replace the first occurrence of a string with another string.
 
- SplitAndGet::
- :: Description: split the input and return a part of the split
- :: Parameter - delimiter: the delimiter to use for splitting. If not found, the entire string is part 0. Empty parts are ignored.
- :: Parameter - get: the part of the split string to return, 0 based index. -1 is the last part.
- :: Return: the specified part of the split string
- :: Error: if the 'get' index does not exist
+Parameter - find: the substring to replace
+Parameter - replaceWith: the string to replace 'find' with
+Return: the string with the replacement made
 
- IsNumber::
- :: Description: checks if the input is a number
- :: Return: the input string
- :: Error: if the input is not a number
+**ReplaceAll**:
+replace all occurrences of a string with another string
+
+Parameter - find: the substring to replace
+Parameter - replaceWith: the string to replace 'find' with
+Return: the string with the replacements made
+
+**Substring**:
+return a substring of the input
+
+Parameter - start: the starting index, 0 based
+Parameter - maxLength: optional. If defined, the maximum amount of characters to return.
+Return: the specified substring
+Error: if 'start' is out of bounds
+
+**SplitAndGet**:
+split the input and return a part of the split
+
+Parameter - delimiter: the delimiter to use for splitting. If not found, the entire string is part 0. Empty parts are ignored.
+Parameter - get: the part of the split string to return, 0 based index. -1 is the last part.
+Return: the specified part of the split string
+Error: if the 'get' index does not exist
+
+**IsNumber**:
+checks if the input is a number
+
+Return: the input string
+Error: if the input is not a number
 
 
 ### Notes
@@ -349,31 +356,31 @@ Test suites can be configured to test input against a client on a specific domai
 
 Test suite attributes:
 
- Domain::
- :: Type: string
- :: Required.
+**Domain**:
+Type: string.
+Required.
 
- DomainVersion::
- :: Type: string
- :: Required.
+**DomainVersion**:
+Type: string.
+Required.
 
- Tests::
- :: Type: a list of tests
- :: Required.
+**Tests**:
+Type: a list of tests.
+Required.
 
 Test attributes:
 
- Input::
- :: Type: string
- :: Required.
+**Input**:
+Type: string.
+Required.
 
- ResultPatternId::
- :: Type: string
- :: Required.
+**ResultPatternId**:
+Type: string.
+Required.
 
- ResultAttributes::
- :: Type: an attribute map
- :: Optional.
+**ResultAttributes**:
+Type: an attribute map.
+Optional.
 
 When a client runs a test suite, it needs to load the associated domain and then iterate thru each test,
 running the input string against the domain and then checking the resulting PatternId and attributes against
