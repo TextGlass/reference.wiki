@@ -1,12 +1,12 @@
 # Domain Specification 1.0
-Draft 1, 2015-08-05
+Draft 1, 2015-08-10
 
 This is the TextGlass domain specification for patterns, attributes, and tests.
 
 
 ### Overview
 
-This document goes over how TextGlass Data 2.0 is defined and how the
+This document goes over how TextGlass Data 1.0 is defined and how the
 classifiers process input against the data.
 
 The classification process is broken down into three phases:
@@ -116,7 +116,7 @@ its pattern type and its pattern rank. The pattern
 type defines how the pattern is supposed to be matched against the token stream.
 The pattern rank defines how the pattern ranks against other patterns.
 
-All the pattern types in 2.0 are prefixed with 'Simple'. This means that each pattern token is matched
+All the pattern types in 1.0 are prefixed with 'Simple'. This means that each pattern token is matched
 using a plain byte or string comparison. No regex or other syntax is allowed in Simple patterns.
 This allows the algorithm to use simple byte or string hashing for matching. This gives maximum performance and scaling complexity equal to a hashtable implementation. A SimpleHashCount attribute can be optionally defined which hints the classifier as to how many unique hashes it would need to generate to support the pattern set.
 
@@ -447,19 +447,25 @@ The pattern, attribute, and test files are JSON objects. All files will contain:
  * Type (pattern, attribute, test)
  * Domain name
  * Domain version
- * Description
- * Publish date
+ * Description (optional)
+ * Publish date (optional)
+ * Legal (optional)
 
 
 ## Pattern File
 
     {
-      "specVersion": 2.0,
+      "specVersion": 1.0,
       "type": "pattern|patternPatch",
       "domain": "example",
       "domainVersion": "1.0",
       "description": "this is an example pattern file",
       "publishDate": "2015-06-19T09:17:37Z",
+      "legal":
+      {
+        "copyright": "(c) 2015 TextGlass",
+        "license": "Apache 2.0"
+      },
       "inputParser": { InputParser },
       "patternSet": { PatternSet },
       "attributes": [ { Attribute }, { Attribute }, ... ]
@@ -516,7 +522,7 @@ Note that SimpleHashCount must be defined before Patterns to facilitate efficien
 ## Attribute File
 
     {
-      "specVersion": 2.0,
+      "specVersion": 1.0,
       "type": "attribute|attributePatch",
       "domain": "example",
       "domainVersion": "1.0",
@@ -561,7 +567,7 @@ Note that SimpleHashCount must be defined before Patterns to facilitate efficien
 ## Test File
 
     {
-      "specVersion": 2.0,
+      "specVersion": 1.0,
       "type": "test",
       "domain": "example",
       "domainVersion": "1.0",
