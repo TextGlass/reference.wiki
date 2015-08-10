@@ -464,7 +464,8 @@ The pattern, attribute, and test files are JSON objects. All files will contain:
       "legal":
       {
         "copyright": "(c) 2015 TextGlass",
-        "license": "Apache 2.0"
+        "license": "Apache 2.0",
+        ...
       },
       "inputParser": { InputParser },
       "patternSet": { PatternSet },
