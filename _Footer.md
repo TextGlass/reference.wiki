@@ -1,1 +1,1 @@
-(c) TextGlass 2015
+TextGlass.org
