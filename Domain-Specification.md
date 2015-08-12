@@ -118,7 +118,7 @@ The pattern rank defines how the pattern ranks against other patterns.
 
 All the pattern types in 1.0 are prefixed with 'Simple'. This means that each pattern token is matched
 using a plain byte or string comparison. No regex or other syntax is allowed in Simple patterns.
-This allows the algorithm to use simple byte or string hashing for matching. This gives maximum performance and scaling complexity equal to a hashtable implementation. A SimpleHashCount attribute can be optionally defined which hints the classifier as to how many unique hashes it would need to generate to support the pattern set.
+This allows the algorithm to use simple byte or string hashing for matching. This gives maximum performance and scaling complexity equal to a hashtable implementation.
 
 Pattern attributes:
 
@@ -147,10 +147,6 @@ Pattern set attributes:
 **DefaultId**:
 Type: string.
 Optional. Default: none.
-
-**SimpleHashCount**:
-Type: integer, greater than zero.
-Optional. Default: none. Must be defined before the pattern set.
 
 
 ## PatternType
@@ -489,11 +485,8 @@ attributes defined in the pattern file.
 
     {
       "defaultId": "someid",
-      "simpleHashCount": 1400,
       "patterns" [ { Pattern }, { Pattern }, ... ]
     }
-
-Note that SimpleHashCount must be defined before Patterns to facilitate efficient JSON stream parsing.
 
 
 ### Pattern
