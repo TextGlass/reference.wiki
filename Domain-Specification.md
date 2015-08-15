@@ -376,7 +376,7 @@ Optional.
 
 When a client runs a test suite, it needs to load the associated domain and then iterate thru each test,
 running the input string against the domain and then checking the resulting PatternId and attributes against
-the expected results.
+the expected results. The client must run the test suite with a single thread or process.
 
 A client must report several metrics on completion of the test suite:
 
