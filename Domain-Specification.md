@@ -47,7 +47,7 @@ a pattern which has successfully matched a pattern type in the token stream
 the set of all patterns described in the pattern file
 
 **file**:
-some kind of persistant representation of the settings described in this document
+some kind of persistent representation of the specification in this document using JSON
 
 **domain**:
 a versioned pattern, attribute, and test file
@@ -68,7 +68,7 @@ Type: list of transformers.
 Optional. Default: none.
 
 **TokenSeparators**:
-Type: list of token seperator strings.
+Type: list of token separator strings.
 Optional. Default: none.
 
 **NgramConcatSize**:
@@ -76,7 +76,7 @@ Type: integer, greater than zero.
 Optional. Default: 1.
 
 The input string first gets processed thru the transformers.
-Then it gets tokenized using the configured seperators. Then ngram
+Then it gets tokenized using the configured separators. Then ngram
 concatenation happens. The final result of these 3 steps is the token stream.
 
 
@@ -156,7 +156,7 @@ Optional. Default: none.
 The following pattern types are defined:
 
 **SimpleOrderedAnd**:
-Each pattern token must appear in the token stream in index order, as defined in the PatternTokens list. Its okay for non matched tokens to appear inbetween matched tokens as long as the matched tokens are still in order.
+Each pattern token must appear in the token stream in index order, as defined in the PatternTokens list. Its okay for non matched tokens to appear in between matched tokens as long as the matched tokens are still in order.
 
 **SimpleAnd**:
 Each pattern token must appear in the token stream. Order does not matter.
@@ -264,7 +264,8 @@ Transformers are used in the input parsing phase and the attribute retrieval pha
 
 Transformers can cause errors. Errors in input parsing are fatal, input parsing
 is immediately stopped and an error is returned to the user. Errors in attribute retrieval
-are okay. The error is written to [attribute]_error and the attribute is set to the default value,
+are okay. An optional error can be written to [attribute]_error and
+the attribute must be set to the default value,
 if configured, or a blank value. [attribute]_error is a reserved attribute name.
 
 The following transformer functions are supported:
@@ -415,7 +416,7 @@ Clients must do the following:
  * Fail as described in the specification (see Test Suites).
 
 Note that a client will only be required to initialize a domain (and possible patches) at startup time.
-After a client has initialized itself, the client is allowed to put the configured domain in a read only mode
+After a client has initialized itself, the client is allowed to enter into a read only mode
 and reject anything which would change the domain functionality.
 
 Also, detecting errors outside of the required failure states is at the discretion of the client.
