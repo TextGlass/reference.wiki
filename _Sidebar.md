@@ -1,4 +1,4 @@
-[TextGlass Home](http://textglass.org/)
+[TextGlass.org](http://textglass.org)
 
 [TextGlass Domain Specification](https://github.com/TextGlass/reference/wiki/Domain-Specification)
 
