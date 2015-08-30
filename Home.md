@@ -1,3 +1,5 @@
+[TextGlass Home](http://textglass.org)
+
 [TextGlass Domain Specification](https://github.com/TextGlass/reference/wiki/Domain-Specification)
 
 [Input Parsing](https://github.com/TextGlass/reference/wiki/Domain-Specification#input-parsing)  
