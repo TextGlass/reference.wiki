@@ -341,7 +341,7 @@ The pattern and attribute files can be patched with a user created pattern and
 attribute file. In this case, parsing configurations override, the pattern sets get appended (you can override using pattern ranking), and attributes
 override using the PatternId.
 
-Patch files must be passed in during startup initialization. After startup, a domain cannot be patched.
+Patch files must be passed in during initialization. After initialization, a domain cannot be patched.
 
 
 
