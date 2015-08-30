@@ -415,9 +415,10 @@ Clients must do the following:
  * Pass all of the reference domain test suites.
  * Fail as described in the specification (see Test Suites).
 
-Note that a client will only be required to initialize a domain (and possible patches) at startup time.
-After a client has initialized itself, the client is allowed to enter into a read only mode
-and reject anything which would change the domain functionality.
+Note that a client will only be required to initialize a domain (and possible patches) once.
+After a client has initialized a domain, the client is allowed to put the domain into a read only
+state or mode and reject anything which would change the domain functionality. This allows a client to compile the domain into an internal representation once and not have to worry about issues
+concerning future updates during runtime.
 
 Also, detecting errors outside of the required failure states is at the discretion of the client.
 A client can assume that only well formed domains which pass on the reference client will be used.
