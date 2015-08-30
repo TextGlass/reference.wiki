@@ -1,7 +1,7 @@
 # Domain Specification 1.0
 Draft 1, 2015-08-10
 
-http://textglass.org/
+[textglass.org](http://textglass.org)
 
 This is the TextGlass domain specification for patterns, attributes, and tests.
 
