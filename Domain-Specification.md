@@ -9,7 +9,7 @@ This is the TextGlass domain specification for patterns, attributes, and tests.
 ### Overview
 
 This document goes over how TextGlass Data 1.0 is defined and how the
-classifiers process input against the data.
+classifiers (clients) process input against the data.
 
 The classification process is broken down into three phases:
 
