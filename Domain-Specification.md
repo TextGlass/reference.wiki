@@ -1,5 +1,5 @@
 # Domain Specification 1.0
-Draft 1, 2015-08-10
+Version 1.0, 2015-08-10
 
 [textglass.org](http://textglass.org)
 
